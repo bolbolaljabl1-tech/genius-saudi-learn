@@ -16,12 +16,12 @@ export type Database = {
     Tables: {
       challenge_rooms: {
         Row: {
-          cell_owners: Json
+          cell_owners: NonNullable<Json>
           created_at: string
           creator_name: string
           current_player: string
           current_question: Json | null
-          game_state: Json
+          game_state: NonNullable<Json>
           id: string
           joiner_name: string | null
           room_code: string
@@ -30,13 +30,14 @@ export type Database = {
           subject: string
           winner: string | null
         }
+        ComputedFields: never
         Insert: {
-          cell_owners?: Json
+          cell_owners?: NonNullable<Json>
           created_at?: string
           creator_name: string
           current_player?: string
           current_question?: Json | null
-          game_state?: Json
+          game_state?: NonNullable<Json>
           id?: string
           joiner_name?: string | null
           room_code: string
@@ -46,12 +47,12 @@ export type Database = {
           winner?: string | null
         }
         Update: {
-          cell_owners?: Json
+          cell_owners?: NonNullable<Json>
           created_at?: string
           creator_name?: string
           current_player?: string
           current_question?: Json | null
-          game_state?: Json
+          game_state?: NonNullable<Json>
           id?: string
           joiner_name?: string | null
           room_code?: string
@@ -72,6 +73,7 @@ export type Database = {
           subject: string
           time_seconds: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_mode?: string
@@ -101,6 +103,7 @@ export type Database = {
           updated_at: string | null
           xp: number
         }
+        ComputedFields: never
         Insert: {
           badges?: string[] | null
           created_at?: string | null
@@ -126,6 +129,7 @@ export type Database = {
           message: string
           student_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -150,6 +154,7 @@ export type Database = {
           status: string
           student_name: string
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           id?: string
