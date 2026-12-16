@@ -78,7 +78,7 @@ export function buildChampionHtml(config: ChampionConfig) {
   if (!config.title.trim() || !config.questions.length || config.questions.some(q => validateChampionQuestion(q))) throw new Error('أكمل العنوان والأسئلة قبل التوليد.');
   const data = { ...config, instanceId: config.instanceId ?? `kc-${crypto.randomUUID()}` };
   const json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  return template.replace('__CONFIG__', () => json).replace('__SCORE__', () => calculateChampionPoints.toString());
+  return template.replace(/__CONFIG__|__SCORE__/g, key => key === '__CONFIG__' ? json : calculateChampionPoints.toString());
 }
 export function championSamples(): ChampionQuestion[] {
   const rows: Array<[ChampionKind, string, string, string[], string]> = [

@@ -8,6 +8,7 @@ import Admin from "./pages/Admin.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Privacy from "./pages/Privacy.tsx";
 import LetterHive from "./pages/LetterHive.tsx";
+import KnowledgeChampions from "./pages/KnowledgeChampions.tsx";
 import DomainGuard from "./components/DomainGuard.tsx";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
             <Route path="/admin" element={<Admin />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/letter-hive" element={<LetterHive />} />
+            <Route path="/knowledge-champions" element={<KnowledgeChampions />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

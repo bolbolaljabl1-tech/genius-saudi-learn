@@ -9,3 +9,4 @@ Use VideoHeader's optional welcomeAudioSrc for a real welcome recording; render 
 Load external font stylesheets through a document-head link at the app entry, never CSS URL imports, so font loading does not depend on the CSS compiler.
 Resolve home welcome media pointer URLs against the verified published Lovable origin and show an original-frame poster on playback failure, because the custom domain returns 404 for the managed asset endpoint.
 Keep Letter Hive generation entirely client-side and inject only its instance ID, theme, and serialized question bank into the unchanged V1.2 template, because downloaded games must work offline and preserve the locked game logic.
+Keep Knowledge Champions generation client-side with a self-contained HTML template, script-safe configuration, per-file storage keys, and the tested scoring function embedded verbatim, so offline play and point rules stay consistent without network services.

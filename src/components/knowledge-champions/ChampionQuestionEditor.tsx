@@ -4,7 +4,7 @@ import { LEVELS, LEVEL_NAMES, type ChampionQuestion, type ChampionKind, type Cha
 export const championInput = 'mt-2 w-full min-h-12 rounded-md border border-input bg-background px-3 py-2 text-base text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30';
 export default function ChampionQuestionEditor({ question: q, index, error, onChange, onDelete }: { question: ChampionQuestion; index: number; error: string | null; onChange: (q: ChampionQuestion) => void; onDelete: () => void }) {
   const update = (patch: Partial<ChampionQuestion>) => onChange({ ...q, ...patch });
-  return <article className="rounded-lg border border-border bg-card p-4 shadow-sm">
+  return <article className="p-3">
     <div className="mb-3 flex items-center justify-between"><h3 className="font-bold text-heading">السؤال {index + 1}</h3><Button variant="ghost" size="icon" onClick={onDelete} aria-label={`حذف السؤال ${index + 1}`} title="حذف السؤال"><Trash2 className="text-destructive" /></Button></div>
     <div className="grid gap-4 sm:grid-cols-2">
       <label className="font-bold">نوع السؤال<select className={championInput} value={q.kind} onChange={e => { const kind = e.target.value as ChampionKind; update({ kind, answer: kind === 'boolean' ? 'صح' : '', distractors: ['', '', ''] }); }}><option value="choice">اختيار من متعدد</option><option value="boolean">صح وخطأ</option><option value="open">سؤال مفتوح</option></select></label>
